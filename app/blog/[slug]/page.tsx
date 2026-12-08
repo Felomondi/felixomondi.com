@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPost } from "@/lib/posts";
+import Cover from "@/components/Cover";
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -32,15 +33,15 @@ export default async function PostPage({
   if (!post) notFound();
 
   return (
-    <div className="col page" data-enter style={{ "--i": 1 } as React.CSSProperties}>
-      <h1 className="page-title">
+    <div className="col page page-wide" data-enter style={{ "--i": 1 } as React.CSSProperties}>
+      <p className="post-meta">
         <Link href="/blog" className="crumb">Writing</Link>
         <span className="crumb">/</span>
-        {post.title}
-      </h1>
-      <p className="lede">{post.dateDisplay}</p>
+        <span className="post-date">{post.dateDisplay}</span>
+      </p>
+      <h1 className="post-title">{post.title}</h1>
 
-      <hr className="my-12 border-[var(--border)]" />
+      <Cover slug={post.slug} cover={post.cover || undefined} className="post-cover" />
 
       <article className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
 

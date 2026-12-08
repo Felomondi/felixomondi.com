@@ -10,6 +10,7 @@ export type PostMeta = {
   date: string;
   dateDisplay: string;
   summary: string;
+  cover: string;
   tags: string[];
 };
 
@@ -52,6 +53,7 @@ function metaFrom(fileName: string, data: Frontmatter): PostMeta {
     date: str(data.date),
     dateDisplay: str(data.dateDisplay) || str(data.date),
     summary: str(data.summary),
+    cover: str(data.cover),
     tags: Array.isArray(data.tags) ? data.tags : [],
   };
 }
