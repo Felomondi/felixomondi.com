@@ -325,6 +325,112 @@ body {
     text-wrap: pretty;
   }
 
+  .prose {
+    max-width: 62ch;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+
+  .prose > * + * {
+    margin-top: 1.3em;
+  }
+
+  .prose h2 {
+    margin-top: 2.4em;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .prose h3 {
+    margin-top: 1.8em;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .prose h2 + *,
+  .prose h3 + * {
+    margin-top: 0.75em;
+  }
+
+  .prose strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .prose em {
+    font-style: italic;
+  }
+
+  .prose a {
+    color: var(--text);
+    text-decoration-line: underline;
+    text-decoration-color: #d4d4d4;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.16s;
+  }
+
+  .prose a:hover {
+    text-decoration-color: var(--text);
+  }
+
+  .prose ul,
+  .prose ol {
+    margin-left: 1.15em;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li {
+    margin-top: 0.4em;
+  }
+
+  .prose li::marker {
+    color: var(--text-muted);
+  }
+
+  .prose blockquote {
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  .prose code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--hover);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    color: var(--text);
+  }
+
+  .prose pre {
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--hover);
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .prose pre code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+
   [data-enter] {
     animation: rise-in 0.7s var(--ease) backwards;
     animation-delay: calc(var(--i, 0) * 70ms);

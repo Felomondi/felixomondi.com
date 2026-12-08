@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getAllPosts } from "@/lib/posts";
 
 const building = [
   {
@@ -74,6 +75,8 @@ const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
 export default function HomePage() {
+  const posts = getAllPosts();
+
   return (
     <div className="col">
       <section className="intro" data-enter style={delay(1)}>
@@ -144,7 +147,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" data-enter style={delay(3)}>
+      {posts.length > 0 && (
+        <section className="section" data-enter style={delay(3)}>
+          <h2 className="label">Writing</h2>
+          <div>
+            <ul className="list">
+              {posts.slice(0, 4).map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/blog/${p.slug}`}
+                    className="row"
+                    style={{ gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "baseline" }}
+                  >
+                    <span className="font-medium text-[var(--text)]">{p.title}</span>
+                    <span className="num">{p.dateDisplay}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/blog" className="more">
+              All writing <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <section className="section" data-enter style={delay(4)}>
         <h2 className="label">Work</h2>
         <div>
           <ul className="list">
@@ -165,7 +193,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" data-enter style={delay(4)}>
+      <section className="section" data-enter style={delay(5)}>
         <h2 className="label">Education</h2>
         <div>
           <ul className="list">
@@ -183,7 +211,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" data-enter style={delay(5)}>
+      <section className="section" data-enter style={delay(6)}>
         <h2 className="label">Elsewhere</h2>
         <div>
           <ul className="list">

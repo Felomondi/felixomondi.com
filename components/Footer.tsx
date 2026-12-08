@@ -6,6 +6,7 @@ export default function Footer() {
       <div className="site-footer" data-enter style={{ "--i": 6 } as React.CSSProperties}>
         <nav className="footer-links">
           <Link href="/projects">Projects</Link>
+          <Link href="/blog">Writing</Link>
           <Link href="/experience">Experience</Link>
           <Link href="/contact">Contact</Link>
         </nav>
