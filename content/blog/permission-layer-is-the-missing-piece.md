@@ -4,6 +4,7 @@ slug: permission-layer-is-the-missing-piece
 date: 2026-07-15
 dateDisplay: July 2026
 summary: Agents got good at reading. They still can't be trusted to act. The thing standing between a clever demo and an agent you'd actually hand the keys to isn't a bigger model. It's a boundary you can trust.
+cover: /covers/permission-layer.webp
 tags: [ai agents, agent safety, infrastructure]
 ---
 
@@ -61,6 +62,6 @@ Whoever builds that layer well ends up holding the thing that actually lets a bu
 
 ## The part we still have to build
 
-This is why I keep landing in the same place across everything I build, whether that is Relynt or the agent-safety work on Audrey. The next wave of genuinely useful agents won't be unlocked by a bigger model. It'll be unlocked by a boundary you can trust.
+I keep coming back to this in my work on Relynt and my research on agent safety. The next wave of genuinely useful agents won't be unlocked by a bigger model. It'll be unlocked by a boundary you can trust.
 
 The intelligence is here. The permission layer is the part we still have to build.

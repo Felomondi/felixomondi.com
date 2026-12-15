@@ -1,60 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
+import { projects } from "@/lib/projects";
 import Cover from "@/components/Cover";
 
-const building = [
-  {
-    name: "Remi",
-    blurb: "Tracking expenses should be as easy as speaking",
-    href: "https://www.getremiapp.com/",
-  },
-  {
-    name: "Relynt",
-    blurb:
-      "Write-action firewall that evaluates AI agent requests against declarative policies in under 40ms",
-    href: "https://relynt.vercel.app/",
-    logo: "/logos/relynt.svg",
-  },
-  {
-    name: "Sendleaf",
-    blurb: "An AI paralegal for immigration law firms",
-    href: "https://www.sendleaf.co/",
-    logo: "/logos/sendleaf.png",
-  },
-  {
-    name: "Pilcrow",
-    blurb:
-      "A Mac menu-bar app that transcribes your calls on-device and writes the summary and action items when they end",
-    href: "https://pilcrownotes.com/",
-    logo: "/logos/pilcrow.svg",
-  },
-  {
-    name: "Framer Export",
-    blurb: "Exports published Framer sites to private GitHub repositories and self-hostable ZIP files",
-    href: "https://www.framerextract.com/",
-  },
-  {
-    name: "AutoFoundry",
-    blurb:
-      "An autonomous company factory run by agents that find demand, start companies, fund what works and kill what doesn't",
-    href: "https://foundry-p2jr2103s9ve.vercel.app/",
-  },
-];
+const building = projects.filter((project) => project.blurb);
 
 const work = [
-  { company: "TopMarksPrep", role: "Founding Engineer", date: "2026-Present", logo: "/logos/topmarksprep.png" },
-  { company: "Audrey", role: "Founder", date: "2025-Present" },
+  { company: "TopMarksPrep", role: "Founding Engineer", date: "2026–Present", logo: "/logos/topmarksprep.png" },
   { company: "Morgan Stanley", role: "Software Engineer Intern", date: "2025", logo: "/logos/morgan-stanley.png" },
   { company: "LunchBox", role: "Co-Founder", date: "2025" },
   { company: "Amazon", role: "Software Engineer Intern", date: "2024", logo: "/logos/amazon.png" },
-  { company: "Sponsors For Educational Opportunities", role: "Tech Developer Intern", date: "2024", logo: "/logos/seo.png" },
+  { company: "SEO", role: "Tech Developer Intern", date: "2024", logo: "/logos/seo.png" },
 ];
 
 const elsewhere = [
+  { label: "Email", handle: "felomondi2@gmail.com", href: "mailto:felomondi2@gmail.com", logo: "/logos/mail.svg" },
   { label: "GitHub", handle: "Felomondi", href: "https://github.com/Felomondi", logo: "/logos/github.svg" },
   { label: "LinkedIn", handle: "felomondi", href: "https://www.linkedin.com/in/felomondi/", logo: "/logos/linkedin.svg" },
-  { label: "Email", handle: "felomondi2@gmail.com", href: "mailto:felomondi2@gmail.com", logo: "/logos/mail.svg" },
 ];
 
 function Logo({ src, name, dark, bare }: { src?: string; name: string; dark?: boolean; bare?: boolean }) {
@@ -67,7 +30,7 @@ function Logo({ src, name, dark, bare }: { src?: string; name: string; dark?: bo
   }
   return (
     <span className={bare ? "logo logo-bare" : "logo logo-img"} aria-hidden="true">
-      <Image src={src} alt="" width={16} height={16} unoptimized />
+      <Image src={src} alt="" width={18} height={18} unoptimized />
     </span>
   );
 }
@@ -84,46 +47,26 @@ export default function HomePage() {
         <div className="home-main">
           <section className="intro" data-enter style={delay(1)}>
             <h1 className="hero">
-              Hi 👋🏾 My name is{" "}
-              <a href="https://www.linkedin.com/in/felomondi/" {...external}>
-                Felix Omondi
-              </a>
-              , and I&apos;m a software developer and recent graduate of{" "}
-              <a href="https://www.vassar.edu/" {...external}>
-                Vassar College
-              </a>{" "}
-              where I studied Computer Science and Mathematics
+              Hi, I’m <a href="https://www.linkedin.com/in/felomondi/" {...external}>Felix Omondi</a>.
+              I build software across the stack, from the systems behind AI agents to the interfaces
+              people use every day.
             </h1>
             <div className="bio">
               <p>
-                I like building across the full stack, in the places where systems design, clean
-                interfaces, and AI tooling all meet.
+                I’m the founding engineer at TopMarksPrep. I’m exploring better ways to build
+                multiplayer agents and researching agent safety and infrastructure.
               </p>
               <p>
-                Right now I&apos;m the founding engineer at TopMarksPrep, shipping production AI
-                features end to end. I&apos;m also building Audrey, a stealth project on agent safety
-                and control for voice agents. Lately I&apos;ve been building{" "}
-                <a href="https://www.getremiapp.com/" {...external}>
-                  Remi
-                </a>
-                ,{" "}
-                <a href="https://relynt.vercel.app/" {...external}>
-                  Relynt
-                </a>
-                ,{" "}
-                <a href="https://pilcrownotes.com/" {...external}>
-                  Pilcrow
-                </a>{" "}
-                and{" "}
-                <a href="https://www.sendleaf.co/" {...external}>
-                  Sendleaf
-                </a>
-                . Before that I was a software engineer intern at Morgan Stanley and Amazon.
+                I studied computer science and mathematics at Vassar College and interned at
+                Morgan Stanley and Amazon.
               </p>
-              <p>
-                I&apos;m driven by building software that feels right and helps people get real things
-                done.
-              </p>
+              <nav className="intro-links" aria-label="Contact and profiles">
+                {elsewhere.map(({ label, href }) => (
+                  <a key={label} href={href} {...(href.startsWith("https:") ? external : {})}>
+                    {label} <span className="arrow" aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </nav>
             </div>
           </section>
 
@@ -131,18 +74,20 @@ export default function HomePage() {
             <h2 className="label">Building</h2>
             <div>
               <ul className="list">
-                {building.map((p) => (
-                  <li key={p.name}>
-                    <a href={p.href} {...external} className="row">
-                      <Logo src={p.logo} name={p.name} dark />
-                      <span className="name">{p.name}</span>
-                      <span className="role">{p.blurb}</span>
-                      <span className="arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  </li>
-                ))}
+                {building.map(({ title, blurb, logo, slug, liveUrl }) => {
+                  const href = slug ? `/projects/${slug}` : liveUrl;
+                  if (!href) return null;
+                  return (
+                    <li key={title}>
+                      <Link href={href} {...(slug ? {} : external)} className="row">
+                        <Logo src={logo} name={title} dark />
+                        <span className="name">{title}</span>
+                        <span className="role">{blurb}</span>
+                        <span className="arrow" aria-hidden="true">{slug ? "→" : "↗"}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
               <Link href="/projects" className="more">
                 All projects <span aria-hidden="true">→</span>
@@ -237,6 +182,20 @@ export default function HomePage() {
           ) : (
             <p className="feed-empty">Coming soon.</p>
           )}
+          <section className="research">
+            <h2 className="rail-label">Research</h2>
+            <p>
+              When two people share an agent, whose permission does it need to act?
+            </p>
+            <p>
+              Imagine a teammate asks an agent to change a shared budget. If another
+              agent carries out the change, how can we tell who approved it and
+              whether that approval still applies?
+            </p>
+            <Link href="/projects/relynt" className="more">
+              How Relynt checks permissions <span aria-hidden="true">→</span>
+            </Link>
+          </section>
         </aside>
       </div>
     </div>
