@@ -182,12 +182,14 @@ export default function HomePage() {
             )}
           </div>
           {posts.length > 0 ? (
-            <Link href={`/blog/${posts[0].slug}`} className="feature-card">
-              <Cover slug={posts[0].slug} cover={posts[0].cover || undefined} className="feature-cover" />
-              <span className="feature-title">{posts[0].title}</span>
-              <span className="feature-excerpt">{posts[0].summary}</span>
-              <span className="feature-date">{posts[0].dateDisplay}</span>
-            </Link>
+            posts.map((p) => (
+              <Link key={p.slug} href={`/blog/${p.slug}`} className="feature-card">
+                <Cover slug={p.slug} cover={p.cover || undefined} className="feature-cover" />
+                <span className="feature-title">{p.title}</span>
+                <span className="feature-excerpt">{p.summary}</span>
+                <span className="feature-date">{p.dateDisplay}</span>
+              </Link>
+            ))
           ) : (
             <p className="feed-empty">Coming soon.</p>
           )}

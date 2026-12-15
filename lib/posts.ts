@@ -69,7 +69,7 @@ export function getAllPosts(): PostMeta[] {
       const { data } = parseFrontmatter(fs.readFileSync(path.join(BLOG_DIR, f), "utf8"));
       return metaFrom(f, data);
     })
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+    .sort((a, b) => (a.date < b.date ? -1 : 1));
 }
 
 export function getPost(slug: string): Post | null {
