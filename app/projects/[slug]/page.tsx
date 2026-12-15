@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { projects } from "@/lib/projects";
+import { CaseStudy, studies } from "./case-study";
 
 const projectDetails: Record<
   string,
@@ -77,12 +79,25 @@ const projectDetails: Record<
   },
 };
 
+export function generateStaticParams() {
+  return projects.flatMap(({ slug }) => slug ? [{ slug }] : []);
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
+  return project && { title: `${project.title} · Felix Omondi`, description: project.description };
+}
+
 export default async function ProjectDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const study = studies.find((item) => item.slug === slug);
+  if (study) return <CaseStudy study={study} />;
+
   const project = projectDetails[slug];
 
   if (!project) {

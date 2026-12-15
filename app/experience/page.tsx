@@ -14,14 +14,6 @@ const experiences = [
     skills: ["next.js", "node", "python", "claude", "react"],
   },
   {
-    role: "Founder",
-    company: "Audrey",
-    date: "Nov 2025 - Present",
-    location: "Stealth",
-    description: "Building tools around agent safety and control in production systems, starting with voice agents.",
-    skills: ["agent safety", "voice agents"],
-  },
-  {
     role: "Software Engineer Intern",
     company: "Morgan Stanley",
     date: "Jun - Aug 2025",
