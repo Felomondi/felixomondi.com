@@ -76,7 +76,7 @@ const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
 export default function HomePage() {
-  const posts = getAllPosts();
+  const [first, ...rest] = getAllPosts();
 
   return (
     <div className="col">
@@ -170,32 +170,9 @@ export default function HomePage() {
               </Link>
             </div>
           </section>
-        </div>
 
-        <aside className="home-aside" data-enter style={delay(2)}>
-          <div className="rail-head">
-            <h2 className="rail-label">Writing</h2>
-            {posts.length > 0 && (
-              <Link href="/blog" className="rail-more">
-                All writing <span aria-hidden="true">→</span>
-              </Link>
-            )}
-          </div>
-          {posts.length > 0 ? (
-            posts.map((p) => (
-              <Link key={p.slug} href={`/blog/${p.slug}`} className="feature-card">
-                <Cover slug={p.slug} cover={p.cover || undefined} className="feature-cover" />
-                <span className="feature-title">{p.title}</span>
-                <span className="feature-excerpt">{p.summary}</span>
-                <span className="feature-date">{p.dateDisplay}</span>
-              </Link>
-            ))
-          ) : (
-            <p className="feed-empty">Coming soon.</p>
-          )}
-
-          <section className="rail-section">
-            <h2 className="rail-label">Education</h2>
+          <section className="section section-late" data-enter style={delay(4)}>
+            <h2 className="label">Education</h2>
             <ul className="list">
               <li>
                 <a href="https://www.vassar.edu/" {...external} className="row">
@@ -210,8 +187,8 @@ export default function HomePage() {
             </ul>
           </section>
 
-          <section className="rail-section">
-            <h2 className="rail-label">Elsewhere</h2>
+          <section className="section section-late" data-enter style={delay(5)}>
+            <h2 className="label">Elsewhere</h2>
             <ul className="list">
               {elsewhere.map((s) => (
                 <li key={s.label}>
@@ -226,6 +203,40 @@ export default function HomePage() {
               ))}
             </ul>
           </section>
+        </div>
+
+        <aside className="home-aside" data-enter style={delay(2)}>
+          <div className="rail-head">
+            <h2 className="rail-label">Writing</h2>
+            {first && (
+              <Link href="/blog" className="rail-more">
+                All writing <span aria-hidden="true">→</span>
+              </Link>
+            )}
+          </div>
+          {first ? (
+            <>
+              <Link href={`/blog/${first.slug}`} className="feature-card">
+                <Cover slug={first.slug} cover={first.cover || undefined} className="feature-cover" />
+                <span className="feature-title">{first.title}</span>
+                <span className="feature-excerpt">{first.summary}</span>
+                <span className="feature-date">{first.dateDisplay}</span>
+              </Link>
+              {rest.length > 0 && (
+                <div className="rail-list">
+                  {rest.map((p) => (
+                    <Link key={p.slug} href={`/blog/${p.slug}`} className="rail-row">
+                      <span className="rail-row-title">{p.title}</span>
+                      <span className="rail-row-date">{p.dateDisplay}</span>
+                      <span className="rail-row-summary">{p.summary}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="feed-empty">Coming soon.</p>
+          )}
         </aside>
       </div>
     </div>
