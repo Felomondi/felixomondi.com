@@ -536,6 +536,10 @@ body {
     text-decoration: none;
   }
 
+  .feature-card + .feature-card {
+    margin-top: 36px;
+  }
+
   .feature-cover {
     display: block;
     width: 100%;
@@ -551,6 +555,10 @@ body {
     line-height: 1.4;
     letter-spacing: -0.01em;
     color: var(--text);
+  }
+
+  .feature-title:first-child {
+    margin-top: 0;
   }
 
   .feature-excerpt {
@@ -618,6 +626,10 @@ body {
     align-items: center;
     color: inherit;
     text-decoration: none;
+  }
+
+  .post-row:not(:has(.post-thumb)) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .post-thumb {

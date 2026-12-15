@@ -31,6 +31,8 @@ export default function Cover({
   cover?: string;
   className?: string;
 }) {
+  if (cover === "none") return null;
+
   if (cover) {
     return (
       <span className={className} style={{ position: "relative", display: "block" }}>
