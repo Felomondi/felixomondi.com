@@ -40,6 +40,18 @@ export const projects: Project[] = [
     liveUrl: "https://relynt.vercel.app/",
   },
   {
+    title: "Erviq",
+    thumbnail: "/projects/erviq-cover.webp",
+    slug: null,
+    category: "ai agents · revenue",
+    description:
+      "Finds stalled leads, unanswered proposals, and overdue invoices across an agency's tools, then drafts the follow-up for approval.",
+    tags: ["next.js", "typescript", "supabase", "trigger.dev", "openai"],
+    githubUrl: null,
+    liveUrl: "https://www.erviq.com/",
+    liveLabel: "Website",
+  },
+  {
     title: "Sendleaf",
     thumbnail: "/projects/sendleaf-cover.webp",
     logo: "/logos/sendleaf.png",
