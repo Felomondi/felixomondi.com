@@ -2,27 +2,27 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/posts";
 import Cover from "@/components/Cover";
+import { shortDate } from "@/components/PostCard";
+import { SectionHead } from "@/components/Preview";
 
 export const metadata: Metadata = {
   title: "Writing · Felix Omondi",
   description: "Essays on AI agents, agent safety, and building software that acts.",
 };
 
-function shortDate(date: string): string {
-  return new Date(date).toLocaleDateString("en-US", {
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
-
 export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="col page page-wide" data-enter style={{ "--i": 1 } as React.CSSProperties}>
-      <h1 className="page-title">Writing</h1>
-      <p className="lede">Essays on AI agents, agent safety, and the systems around them.</p>
+    <div data-enter style={{ "--i": 1 } as React.CSSProperties}>
+      <div className="page-head">
+        <SectionHead as="h1" title="Writing" soft="& Notes">
+          <span className="tabs num">
+            {posts.length} {posts.length === 1 ? "post" : "posts"}
+          </span>
+        </SectionHead>
+        <p className="lede">Essays on AI agents, agent safety, and the systems around them.</p>
+      </div>
 
       {posts.length === 0 ? (
         <p className="mt-10 text-sm text-[var(--text-secondary)]">Nothing published yet.</p>

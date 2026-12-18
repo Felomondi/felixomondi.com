@@ -33,7 +33,7 @@ export default async function PostPage({
   if (!post) notFound();
 
   return (
-    <div className="col page page-wide" data-enter style={{ "--i": 1 } as React.CSSProperties}>
+    <div className="page page-wide" data-enter style={{ "--i": 1 } as React.CSSProperties}>
       <p className="post-meta">
         <Link href="/blog" className="crumb">Writing</Link>
         <span className="crumb">/</span>
@@ -51,7 +51,7 @@ export default async function PostPage({
         </p>
       )}
 
-      <Link href="/blog" className="more mt-8">
+      <Link href="/blog" className="back">
         <span aria-hidden="true">←</span> All writing
       </Link>
     </div>

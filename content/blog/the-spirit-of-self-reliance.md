@@ -5,6 +5,7 @@ date: 2026-12-10
 dateDisplay: December 2026
 summary: I think most of growing up is accepting that your life is your own job. Some loose thoughts on why that feels more like relief than weight.
 cover: none
+pullquote: They've stopped expecting a rescue, and that seems to be most of it.
 tags: [life, self-reliance]
 ---
 
