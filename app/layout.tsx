@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Ticks from "@/components/Ticks";
+import { themeScript } from "@/lib/theme";
 import { Analytics } from "@vercel/analytics/next";
 
 const geist = Geist({
@@ -26,11 +28,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
-        <Header />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
+        <Ticks />
+        <div className="frame">
+          <div className="frame-inner">
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </div>
+        </div>
         <Analytics />
       </body>
     </html>

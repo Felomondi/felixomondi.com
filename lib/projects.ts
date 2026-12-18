@@ -1,37 +1,35 @@
-type Project = {
+export type Project = {
   title: string;
   thumbnail: string;
   slug: string | null;
+  featured?: boolean;
   blurb?: string;
-  logo?: string;
   category: string;
   description: string;
   tags: string[];
   githubUrl: string | null;
   liveUrl: string | null;
-  liveLabel?: string;
 };
 
 export const projects: Project[] = [
   {
     title: "Remi",
     thumbnail: "/projects/remi-cover.webp",
+    featured: true,
     blurb: "Log expenses with your voice.",
-    logo: "/logos/remi.png",
-    slug: "remi",
+    slug: null,
     category: "voice · fintech",
     description: "Tracking expenses should be as easy as speaking",
     tags: ["ios", "voice recognition", "ai"],
     githubUrl: null,
     liveUrl: "https://www.getremiapp.com/",
-    liveLabel: "Website",
   },
   {
     title: "Relynt",
     thumbnail: "/projects/relynt-cover.webp",
-    logo: "/logos/relynt.svg",
+    featured: true,
     blurb: "Check AI agent actions against policies in under 40 ms.",
-    slug: "relynt",
+    slug: null,
     category: "ai infrastructure",
     description:
       "Write-action firewall that evaluates AI agent requests against declarative policies in under 40ms, returning allow, block, or escalate decisions before execution.",
@@ -45,16 +43,14 @@ export const projects: Project[] = [
     slug: null,
     category: "ai agents · revenue",
     description:
-      "Finds stalled leads, unanswered proposals, and overdue invoices across an agency's tools, then drafts the follow-up for approval.",
+      "AI agents that run revenue operations for agencies, from first lead to paid invoice.",
     tags: ["next.js", "typescript", "supabase", "trigger.dev", "openai"],
     githubUrl: null,
     liveUrl: "https://www.erviq.com/",
-    liveLabel: "Website",
   },
   {
     title: "Sendleaf",
     thumbnail: "/projects/sendleaf-cover.webp",
-    logo: "/logos/sendleaf.png",
     blurb: "An AI paralegal for immigration law firms.",
     slug: null,
     category: "legal · ai",
@@ -63,27 +59,24 @@ export const projects: Project[] = [
     tags: ["ai", "legal tech"],
     githubUrl: null,
     liveUrl: "https://www.sendleaf.co/",
-    liveLabel: "Website",
   },
   {
     title: "Pilcrow",
     thumbnail: "/projects/pilcrow-cover.webp",
-    logo: "/logos/pilcrow.svg",
+    featured: true,
     blurb: "Transcribe and summarize calls on your Mac, offline.",
-    slug: "pilcrow",
+    slug: null,
     category: "macos · productivity",
     description:
       "A Mac menu-bar app that transcribes your calls on-device and writes the summary and action items when they end. Nothing leaves your computer.",
     tags: ["macos", "on-device ai", "apple intelligence"],
     githubUrl: null,
     liveUrl: "https://pilcrownotes.com/",
-    liveLabel: "Website",
   },
   {
     title: "Framer Export",
     thumbnail: "/projects/framer-export.webp",
     blurb: "Export a Framer site to GitHub or a ZIP file.",
-    logo: "/logos/framer-export.png",
     slug: null,
     category: "developer tool",
     description:
@@ -118,7 +111,7 @@ export const projects: Project[] = [
   {
     title: "SlidesDesk",
     thumbnail: "/projects/slidesdesk-cover.webp",
-    slug: "slidesdesk",
+    slug: null,
     category: "ai tooling",
     description:
       "Turns long briefs into structured presentation outlines using AI. FastAPI backend with Pydantic validation, React frontend with inline editing.",
@@ -127,3 +120,15 @@ export const projects: Project[] = [
     liveUrl: "https://slidesdeck.vercel.app/",
   },
 ];
+
+// A project with a website always opens that website; only projects without one get a page here.
+export function projectHref(project: Project): string | null {
+  if (project.liveUrl) return project.liveUrl;
+  if (project.slug) return `/projects/${project.slug}`;
+  return project.githubUrl;
+}
+
+export function siteLabel(url: string): string {
+  const host = new URL(url).hostname.replace(/^www\./, "");
+  return host.endsWith(".vercel.app") ? "Live demo" : host;
+}

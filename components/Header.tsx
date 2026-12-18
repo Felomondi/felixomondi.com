@@ -1,20 +1,18 @@
-import Link from "next/link";
 import Clock from "@/components/Clock";
+import Nav from "@/components/Nav";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Header() {
   return (
-    <header className="col site-header" data-enter>
-      <div className="header-row">
-        <div>
-          <p className="title">
-            <Link href="/">Felix Omondi</Link>
-          </p>
-          <p className="subtitle">Founding Engineer, TopMarksPrep · CS + Math @ Vassar</p>
-        </div>
+    <header className="top">
+      <Nav />
+      <div className="pill top-right">
         <p className="clock">
-          <span>San Francisco</span>
+          San Francisco
           <Clock />
         </p>
+        <span className="pill-sep clock-sep" aria-hidden="true" />
+        <ThemeToggle />
       </div>
     </header>
   );

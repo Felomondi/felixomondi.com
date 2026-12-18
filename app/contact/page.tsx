@@ -36,7 +36,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="col page" data-enter style={{ "--i": 1 } as React.CSSProperties}>
+    <div className="page" data-enter style={{ "--i": 1 } as React.CSSProperties}>
       <h1 className="page-title">Say hello</h1>
       <p className="lede">Have a question or just want to chat? Drop me a message.</p>
 

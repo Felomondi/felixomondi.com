@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
-import { CaseStudy, studies } from "./case-study";
 
 const projectDetails: Record<
   string,
@@ -50,33 +50,6 @@ const projectDetails: Record<
       infrastructure: ["Vercel", "Supabase Storage"],
     },
   },
-  slidesdesk: {
-    title: "SlidesDesk",
-    description: "A web app that turns long, free-form briefs into structured presentation outlines using AI.",
-    longDescription: "SlidesDesk is an AI-powered presentation generator that transforms unstructured text briefs into well-organized presentation outlines. The application uses OpenAI's API to analyze input text and generate structured slides with titles, talking points, visual suggestions, and speaker notes. Users can interactively edit, refine, and generate variations of their presentations.",
-    tags: ["python", "tailwind css", "typescript", "fastapi", "javascript", "openai api"],
-    githubUrl: "https://github.com/Felomondi/slidesdeck-frontend",
-    liveUrl: "https://slidesdeck.vercel.app/",
-    features: [
-      "AI-powered brief-to-outline conversion using OpenAI GPT models",
-      "FastAPI backend with Pydantic-validated JSON outputs and error handling",
-      "Interactive slide editor with inline editing capabilities",
-      "Generate variations feature to compare 2-3 alternative outline approaches",
-      "Progress indicator showing presentation completion status",
-      "Docker containerization for easy deployment",
-    ],
-    challenges: [
-      "Ensuring consistent JSON structure from OpenAI API responses using Pydantic validation",
-      "Implementing graceful fallbacks when API responses don't match expected format",
-      "Creating an intuitive editing experience that maintains presentation structure",
-      "Optimizing API calls to reduce costs while maintaining response quality",
-    ],
-    techStack: {
-      frontend: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-      backend: ["Python", "FastAPI", "Pydantic", "OpenAI API"],
-      infrastructure: ["Docker", "Railway", "Vercel"],
-    },
-  },
 };
 
 export function generateStaticParams() {
@@ -95,24 +68,11 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const study = studies.find((item) => item.slug === slug);
-  if (study) return <CaseStudy study={study} />;
-
   const project = projectDetails[slug];
-
-  if (!project) {
-    return (
-      <div className="col page">
-        <h1 className="page-title">Project not found</h1>
-        <Link href="/projects" className="mt-4 inline-block text-[var(--text-secondary)] inline-link">
-          Back to projects
-        </Link>
-      </div>
-    );
-  }
+  if (!project) notFound();
 
   return (
-    <div className="col page" data-enter style={{ "--i": 1 } as React.CSSProperties}>
+    <div className="page" data-enter style={{ "--i": 1 } as React.CSSProperties}>
       <h1 className="page-title">
         <Link href="/projects" className="crumb">Projects</Link>
         <span className="crumb">/</span>
