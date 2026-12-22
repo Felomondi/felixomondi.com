@@ -108,17 +108,6 @@ export const projects: Project[] = [
     githubUrl: null,
     liveUrl: null,
   },
-  {
-    title: "SlidesDesk",
-    thumbnail: "/projects/slidesdesk-cover.webp",
-    slug: null,
-    category: "ai tooling",
-    description:
-      "Turns long briefs into structured presentation outlines using AI. FastAPI backend with Pydantic validation, React frontend with inline editing.",
-    tags: ["python", "fastapi", "react", "openai"],
-    githubUrl: "https://github.com/Felomondi/slidesdeck-frontend",
-    liveUrl: "https://slidesdeck.vercel.app/",
-  },
 ];
 
 // A project with a website always opens that website; only projects without one get a page here.
